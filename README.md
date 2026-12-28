@@ -1,0 +1,94 @@
+# Free alert when a new coin is listed on Upbit, Binance or Bithumb
+
+One Python file that listens for new exchange listings and sends each one to your own Telegram, Discord or Slack. No card, no server needed: a computer that stays on is enough.
+
+| Exchange | New listing | Delisting | How soon after the exchange's post | Price |
+|---|---|---|---|---|
+| Upbit | yes | yes | seconds | $0 |
+| Bithumb | yes | yes | seconds | $0 |
+| Binance | yes | yes | seconds | $0 |
+| Robinhood | yes | no | seconds | $0 |
+| Coinbase | yes | no | seconds | $0 |
+| Hyperliquid | yes | no | seconds | $0 |
+
+Measured: the feed behind it saw Upbit's posts about a second after Upbit's own time stamp (median 1.2 s over 114 posts, April to December 2026). A free key gets each
+alert 3 seconds after the paid Pro plan. Telegram, Discord or Slack then need their own second or two.
+
+An alert looks like this:
+
+```
+New listing on Upbit: XMPL
+Market Support for Example (XMPL)
+Seen 08:15:31 UTC
+https://…
+```
+
+## Five steps
+
+1. Download this repository, or only [`listing_alerts.py`](listing_alerts.py), and look at three examples. This needs no key and sends nothing:
+
+   ```sh
+   python listing_alerts.py --dry
+   ```
+
+2. Install the one library it uses (Python 3.10 or newer):
+
+   ```sh
+   python -m pip install -r requirements.txt
+   ```
+
+3. Get the free key: [open an account](https://ticklisting.com/signup/?plan=free&src=alerts-repo), then API keys. It asks for the IP address your computer has on the internet; the key works from
+   that one address only. Take the one with dots (IPv4), for example from `curl -4 https://ticklisting.com/cdn-cgi/trace`, line `ip=`. The program always uses that one.
+
+4. Write a file called `.env` beside the program. Name the chat you want; you can name several:
+
+   ```
+   TICKLISTING_KEY=your free key
+
+   TELEGRAM_TOKEN=the token @BotFather gave your bot
+   TELEGRAM_CHAT=the number of your chat
+
+   DISCORD_WEBHOOK=https://discord.com/api/webhooks/…
+   SLACK_WEBHOOK=https://hooks.slack.com/services/…
+   ```
+
+   The number of a Telegram chat: write something to your bot, open `https://api.telegram.org/bot<token>/getUpdates` and take `chat` → `id`.
+
+5. Start it and leave it running:
+
+   ```sh
+   python listing_alerts.py
+   ```
+
+## Settings
+
+| Line in `.env` | What it does |
+|---|---|
+| `EXCHANGES=upbit,binance` | only these; without the line all of them |
+| `KINDS=listing,delisting` | also delistings; without the line new listings only. Also there: `monitoring_tag_add`, `pre_market`, `roadmap` (added to Robinhood's app) |
+| `TESTS=1` | also the service's test signals, marked "TEST, not real" |
+
+## Good to know
+
+- **A lost connection** is opened again by itself. What came in the last 15 minutes meanwhile is sent afterwards, with "(4 min ago)" behind it.
+- **A chat that does not answer** gets four tries. If it refuses, the program says so in its own window, without printing your token.
+- **A headline can't call @everyone**: it comes from outside, so mentions are switched off.
+- **Your keys stay in `.env`.** It is in `.gitignore`; never upload it.
+
+## Limits
+
+- The free key is 3 seconds behind Pro, has one connection and works from one IP address. If your address changes, change it in your account.
+- `IP_NOT_ALLOWED` in the window: the key belongs to another address, or a VPN is on. `CONN_LIMIT`: the program is running twice.
+- For trading by hand these alerts are late, and so are all others: ten seconds after an Upbit listing the typical move is over. Measured on 94 coins:
+  [is it too late to buy?](https://ticklisting.com/answers/is-it-too-late-to-buy-after-a-listing/) and, coin by coin,
+  [what coins do after an Upbit listing](https://ticklisting.com/how-much-do-coins-move-after-upbit-listing/).
+- No exchange announces everything the same way, so a listing can be missed or come without the coin's name. The exchange's own post decides.
+- It sends alerts and nothing else. It places no orders and never asks for an exchange key.
+
+You don't want to run anything? The same free alerts come [in Telegram and on the website](https://ticklisting.com/alerts/).
+
+Signals are information, not advice.
+
+Code and text were written with AI and tested on the live stream. A fault or a question: open an issue, or write to support@ticklisting.com.
+
+MIT
