@@ -11,8 +11,9 @@ One Python file that listens for new exchange listings and sends each one to you
 | Coinbase | yes | no | seconds | $0 |
 | Hyperliquid | yes | no | seconds | $0 |
 
-Measured: the feed behind it saw Upbit's posts about a second after Upbit's own time stamp (median 1.2 s over 114 posts, April to December 2026). A free key gets each
-alert 3 seconds after the paid Pro plan. Telegram, Discord or Slack then need their own second or two.
+Measured in milliseconds, against the market: on Upbit our detector typically sees a listing 13 ms before the coin's price first jumps (45 coins in 2026; for 8 of them the price had already moved). On
+Binance it sees the post within 5 ms of the first move for 44 of 48 coins. [How we measure it](https://ticklisting.com/speed-and-accuracy/). The way to you comes on top: a free key gets each alert 3 seconds
+after the paid Pro plan, and Telegram, Discord or Slack need their own second or two.
 
 An alert looks like this:
 
@@ -79,7 +80,7 @@ https://…
 
 - The free key is 3 seconds behind Pro, has one connection and works from one IP address. If your address changes, change it in your account.
 - `IP_NOT_ALLOWED` in the window: the key belongs to another address, or a VPN is on. `CONN_LIMIT`: the program is running twice.
-- For trading by hand these alerts are late, and so are all others: ten seconds after an Upbit listing the typical move is over. Measured on 94 coins:
+- For trading by hand these alerts are late, and so are all others: ten seconds after an Upbit listing most of the typical gain is gone. Measured on 149 coins:
   [is it too late to buy?](https://ticklisting.com/answers/is-it-too-late-to-buy-after-a-listing/) and, coin by coin,
   [what coins do after an Upbit listing](https://ticklisting.com/how-much-do-coins-move-after-upbit-listing/).
 - No exchange announces everything the same way, so a listing can be missed or come without the coin's name. The exchange's own post decides.
