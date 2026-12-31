@@ -1,6 +1,9 @@
+English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [한국어](README.ko.md)
+
 # Free alert when a new coin is listed on Upbit, Binance or Bithumb
 
-One Python file that listens for new exchange listings and sends each one to your own Telegram, Discord or Slack. No card, no server needed: a computer that stays on is enough.
+**You get a message for every new listing we detect, in Telegram, Discord or Slack, free and without a card. The simplest way is the bot [@ticklisting_bot](https://t.me/ticklisting_bot): open it and press Start. For a channel or rules of your own there is one Python file here;
+a computer that stays on is enough.**
 
 | Exchange | New listing | Delisting | How soon after the exchange's post | Price |
 |---|---|---|---|---|
