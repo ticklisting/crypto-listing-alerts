@@ -15,7 +15,9 @@ Bạn cũng có thể thêm bot vào nhóm hoặc kênh của mình. Bot viết 
 | Coinbase | có | không |
 | Hyperliquid | có | không |
 
-Trên Upbit, bộ phát hiện của chúng tôi thường thấy tin niêm yết 13 ms trước cú nhảy giá đầu tiên (45 coin trong năm 2026). Thông báo miễn phí được gửi sau gói Pro 3 giây; Telegram, Discord hoặc Slack cần thêm thời gian của riêng chúng.
+Bảng này cho biết bot gửi những gì. Chương trình Python nhận dữ liệu từ WebSocket của chúng tôi, hiện có Upbit; các sàn khác sẽ được thêm sau.
+
+Trên Upbit, bộ phát hiện của chúng tôi thường thấy tin niêm yết 13 ms trước cú nhảy giá đầu tiên (46 coin trong năm 2026). Thông báo miễn phí được gửi sau gói Pro 3 giây; Telegram, Discord hoặc Slack cần thêm thời gian của riêng chúng.
 
 ## Chương trình của riêng bạn: năm bước
 
@@ -56,17 +58,16 @@ Trên Upbit, bộ phát hiện của chúng tôi thường thấy tin niêm yế
 
 ## Cài đặt trong `.env`
 
-- `EXCHANGES=upbit,binance`: chỉ các sàn này; không có dòng này thì nhận tất cả
-- `KINDS=listing,delisting`: cả tin hủy niêm yết; không có dòng này thì chỉ nhận niêm yết mới
+- `KINDS=listing,delisting,caution`: cả tin hủy niêm yết và cảnh báo của Upbit; không có dòng này thì chỉ nhận niêm yết mới
 - `TESTS=1`: cả tín hiệu thử của dịch vụ, có ghi “TEST, not real”
 
 ## Những điều nên biết
 
 - Key miễn phí có một kết nối và hoạt động từ một địa chỉ IP. Nếu địa chỉ của bạn thay đổi, hãy đổi trong tài khoản.
-- `IP_NOT_ALLOWED`: key thuộc địa chỉ khác, hoặc đang bật VPN. `CONN_LIMIT`: đang có hai bản chương trình chạy cùng lúc.
+- `IP_NOT_ALLOWED`: key thuộc địa chỉ khác, hoặc đang bật VPN. `REPLACED`: chương trình được khởi động thêm lần nữa, bản mới hơn tiếp tục chạy. `AUTH_FAILED`: key được tạo trước ngày 2 tháng 1 năm 2027 hoặc đã bị thu hồi; hãy tạo key mới.
 - Kết nối bị ngắt sẽ tự nối lại; tin đến trong 15 phút gần nhất được gửi bù.
 - Một tin niêm yết có thể bị bỏ sót hoặc đến mà không có tên coin. Bài đăng của chính sàn mới là căn cứ.
 - Với việc mua thủ công, các thông báo này đến muộn, và mọi thông báo khác cũng vậy: mười giây sau khi Upbit niêm yết, phần lớn mức tăng điển hình đã qua. [Mua lúc này có quá muộn không?](https://ticklisting.com/vi/answers/is-it-too-late-to-buy-after-a-listing/)
 - Chương trình chỉ gửi thông báo. Nó không đặt lệnh và không bao giờ yêu cầu key của sàn. Key của bạn nằm trong `.env`; đừng bao giờ tải tệp đó lên mạng.
 
-Tín hiệu là thông tin, không phải lời khuyên. Mã và nội dung được viết với sự hỗ trợ của AI và đã thử trên luồng dữ liệu trực tiếp. Câu hỏi: mở issue hoặc viết cho support@ticklisting.com. Giấy phép: MIT.
+Tín hiệu là thông tin, không phải lời khuyên. Mã và nội dung được viết với sự hỗ trợ của AI và đã được thử nghiệm. Câu hỏi: mở issue hoặc viết cho support@ticklisting.com. Giấy phép: MIT.

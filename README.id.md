@@ -15,7 +15,9 @@ Bot ini juga bisa ditambahkan ke grup atau channel Anda. Bot menulis dalam bahas
 | Coinbase | ya | tidak |
 | Hyperliquid | ya | tidak |
 
-Di Upbit, detektor kami biasanya melihat listing 13 ms sebelum harga koin melonjak pertama kali (45 koin pada 2026). Notifikasi gratis dikirim 3 detik setelah paket Pro; Telegram, Discord, atau Slack masih butuh waktunya sendiri.
+Tabel ini menunjukkan apa yang dikirim bot. Program Python terhubung ke WebSocket kami, yang sekarang mengirim data Upbit; exchange lain menyusul.
+
+Di Upbit, detektor kami biasanya melihat listing 13 ms sebelum harga koin melonjak pertama kali (46 koin pada 2026). Notifikasi gratis dikirim 3 detik setelah paket Pro; Telegram, Discord, atau Slack masih butuh waktunya sendiri.
 
 ## Program Anda sendiri: lima langkah
 
@@ -56,17 +58,16 @@ Di Upbit, detektor kami biasanya melihat listing 13 ms sebelum harga koin melonj
 
 ## Pengaturan di `.env`
 
-- `EXCHANGES=upbit,binance`: hanya exchange ini; tanpa baris ini, semuanya
-- `KINDS=listing,delisting`: delisting juga; tanpa baris ini, hanya listing baru
+- `KINDS=listing,delisting,caution`: delisting dan peringatan Upbit juga; tanpa baris ini, hanya listing baru
 - `TESTS=1`: sinyal uji dari layanan juga, bertanda “TEST, not real”
 
 ## Yang perlu diketahui
 
 - Key gratis punya satu koneksi dan berfungsi dari satu alamat IP. Kalau alamat Anda berubah, ganti di akun Anda.
-- `IP_NOT_ALLOWED`: key itu untuk alamat lain, atau VPN sedang aktif. `CONN_LIMIT`: ada dua salinan program yang berjalan sekaligus.
+- `IP_NOT_ALLOWED`: key itu untuk alamat lain, atau VPN sedang aktif. `REPLACED`: program dijalankan sekali lagi, dan yang lebih baru yang terus berjalan. `AUTH_FAILED`: key dibuat sebelum 2 Januari 2027 atau sudah dicabut; buat key baru.
 - Koneksi yang terputus tersambung lagi sendiri; yang masuk dalam 15 menit terakhir dikirim menyusul.
 - Sebuah listing bisa terlewat atau datang tanpa nama koin. Yang menentukan adalah pengumuman exchange itu sendiri.
 - Untuk membeli secara manual, notifikasi ini terlambat, begitu juga yang lain: sepuluh detik setelah listing di Upbit, sebagian besar kenaikan tipikal sudah lewat. [Apakah sudah terlambat untuk membeli?](https://ticklisting.com/id/answers/is-it-too-late-to-buy-after-a-listing/)
 - Program ini hanya mengirim notifikasi. Ia tidak memasang order dan tidak pernah meminta key exchange. Key Anda tetap di `.env`; jangan pernah mengunggah file itu.
 
-Sinyal adalah informasi, bukan saran. Kode dan teks ditulis dengan AI dan diuji pada aliran data langsung. Pertanyaan: buka issue atau tulis ke support@ticklisting.com. Lisensi: MIT.
+Sinyal adalah informasi, bukan saran. Kode dan teks ditulis dengan AI dan diuji. Pertanyaan: buka issue atau tulis ke support@ticklisting.com. Lisensi: MIT.

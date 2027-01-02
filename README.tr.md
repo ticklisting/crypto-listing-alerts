@@ -15,7 +15,9 @@ Botu grubunuza veya kanalınıza da ekleyebilirsiniz. Bot, /settings içinde ba�
 | Coinbase | var | yok |
 | Hyperliquid | var | yok |
 
-Upbit’te dedektörümüz bir listelemeyi genellikle fiyatın ilk sıçramasından 13 ms önce görür (2026’da 45 coin). Ücretsiz bildirim, Pro planınkinden 3 saniye sonra çıkar; Telegram, Discord veya Slack’in kendi süresi buna eklenir.
+Tablo, botun gönderdiklerini gösterir. Python programı WebSocket’imizi dinler; WebSocket şu anda Upbit duyurularını iletiyor, diğer borsalar sonra eklenecek.
+
+Upbit’te dedektörümüz bir listelemeyi genellikle fiyatın ilk sıçramasından 13 ms önce görür (2026’da 46 coin). Ücretsiz bildirim, Pro planınkinden 3 saniye sonra çıkar; Telegram, Discord veya Slack’in kendi süresi buna eklenir.
 
 ## Kendi programınız: beş adım
 
@@ -56,17 +58,16 @@ Upbit’te dedektörümüz bir listelemeyi genellikle fiyatın ilk sıçramasın
 
 ## `.env` ayarları
 
-- `EXCHANGES=upbit,binance`: yalnızca bu borsalar; satır yoksa hepsi
-- `KINDS=listing,delisting`: delist duyuruları da; satır yoksa yalnızca yeni listelemeler
+- `KINDS=listing,delisting,caution`: delist duyuruları ve Upbit’in uyarıları da; satır yoksa yalnızca yeni listelemeler
 - `TESTS=1`: hizmetin test sinyalleri de, “TEST, not real” işaretiyle
 
 ## Bilmeniz gerekenler
 
 - Ücretsiz anahtarın tek bağlantısı vardır ve tek bir IP adresinden çalışır. Adresiniz değişirse hesabınızda değiştirin.
-- `IP_NOT_ALLOWED`: anahtar başka bir adrese ait veya VPN açık. `CONN_LIMIT`: program iki kez çalışıyor.
+- `IP_NOT_ALLOWED`: anahtar başka bir adrese ait veya VPN açık. `REPLACED`: program ikinci kez başlatıldı, yeni olan çalışmaya devam eder. `AUTH_FAILED`: anahtar 2 Ocak 2027’den önce oluşturulmuş veya iptal edilmiştir; yenisini oluşturun.
 - Kopan bağlantı kendiliğinden yeniden kurulur; son 15 dakikada gelenler sonradan gönderilir.
 - Bir listeleme kaçırılabilir veya coin adı olmadan gelebilir. Belirleyici olan borsanın kendi duyurusudur.
 - Elle alım için bu bildirimler geçtir, diğerleri de öyle: Upbit listelemesinden on saniye sonra tipik yükselişin büyük kısmı geride kalmıştır. [Almak için çok mu geç?](https://ticklisting.com/tr/answers/is-it-too-late-to-buy-after-a-listing/)
 - Program yalnızca bildirim gönderir. Emir vermez ve borsa anahtarı istemez. Anahtarlarınız `.env` içinde kalır; bu dosyayı asla hiçbir yere yüklemeyin.
 
-Sinyaller bilgidir, tavsiye değildir. Kod ve metin yapay zekâ ile yazıldı ve canlı akışta denendi. Sorular için issue açın veya support@ticklisting.com adresine yazın. Lisans: MIT.
+Sinyaller bilgidir, tavsiye değildir. Kod ve metin yapay zekâ ile yazıldı ve denendi. Sorular için issue açın veya support@ticklisting.com adresine yazın. Lisans: MIT.

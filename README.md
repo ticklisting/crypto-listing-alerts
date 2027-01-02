@@ -5,6 +5,8 @@ English · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · 
 **You get a message for every new listing we detect, in Telegram, Discord or Slack, free and without a card. The simplest way is the bot [@ticklisting_bot](https://t.me/ticklisting_bot): open it and press Start. For a channel or rules of your own there is one Python file here;
 a computer that stays on is enough.**
 
+The table is what the bot sends. The Python file listens to our WebSocket, which carries Upbit now; the other exchanges follow.
+
 | Exchange | New listing | Delisting | How soon after the exchange's post | Price |
 |---|---|---|---|---|
 | Upbit | yes | yes | seconds | $0 |
@@ -14,17 +16,16 @@ a computer that stays on is enough.**
 | Coinbase | yes | no | seconds | $0 |
 | Hyperliquid | yes | no | seconds | $0 |
 
-Measured in milliseconds, against the market: on Upbit our detector typically sees a listing 13 ms before the coin's price first jumps (45 coins in 2026; for 8 of them the price had already moved). On
+Measured in milliseconds, against the market: on Upbit our detector typically sees a listing 13 ms before the coin's price first jumps (46 coins in 2026; for 10 of them the price had already moved). On
 Binance it sees the post within 5 ms of the first move for 44 of 48 coins. [How we measure it](https://ticklisting.com/speed-and-accuracy/). The way to you comes on top: a free key gets each alert 3 seconds
 after the paid Pro plan, and Telegram, Discord or Slack need their own second or two.
 
-An alert looks like this:
+An alert of the program looks like this:
 
 ```
-New listing on Upbit: XMPL
+New listing on Upbit: XMPL (KRW, USDT)
 Market Support for Example (XMPL)
-Seen 08:15:31 UTC
-https://…
+Posted 08:15:31 UTC
 ```
 
 ## Five steps
@@ -68,8 +69,7 @@ https://…
 
 | Line in `.env` | What it does |
 |---|---|
-| `EXCHANGES=upbit,binance` | only these; without the line all of them |
-| `KINDS=listing,delisting` | also delistings; without the line new listings only. Also there: `monitoring_tag_add`, `pre_market`, `roadmap` (added to Robinhood's app) |
+| `KINDS=listing,delisting,caution` | also delistings and Upbit's warnings; without the line new listings only |
 | `TESTS=1` | also the service's test signals, marked "TEST, not real" |
 
 ## Good to know
@@ -82,7 +82,7 @@ https://…
 ## Limits
 
 - The free key is 3 seconds behind Pro, has one connection and works from one IP address. If your address changes, change it in your account.
-- `IP_NOT_ALLOWED` in the window: the key belongs to another address, or a VPN is on. `CONN_LIMIT`: the program is running twice.
+- `IP_NOT_ALLOWED` in the window: the key belongs to another address, or a VPN is on. `REPLACED`: the program was started a second time, and the newer one goes on. `AUTH_FAILED`: the key was made before 2 January 2027 or has been revoked; make a new one.
 - For trading by hand these alerts are late, and so are all others: ten seconds after an Upbit listing most of the typical gain is gone. Measured on 149 coins:
   [is it too late to buy?](https://ticklisting.com/answers/is-it-too-late-to-buy-after-a-listing/) and, coin by coin,
   [what coins do after an Upbit listing](https://ticklisting.com/how-much-do-coins-move-after-upbit-listing/).
@@ -93,6 +93,6 @@ You don't want to run anything? The same free alerts come [in Telegram and on th
 
 Signals are information, not advice.
 
-Code and text were written with AI and tested on the live stream. A fault or a question: open an issue, or write to support@ticklisting.com.
+Code and text were written with AI and tested. A fault or a question: open an issue, or write to support@ticklisting.com.
 
 MIT

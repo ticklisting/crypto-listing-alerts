@@ -15,7 +15,9 @@ También puedes añadir el bot a tu grupo o canal. Escribe en inglés hasta que 
 | Coinbase | sí | no |
 | Hyperliquid | sí | no |
 
-En Upbit, nuestro detector suele ver un listado 13 ms antes del primer salto del precio (45 monedas en 2026). La alerta gratis sale 3 segundos después que la del plan Pro; Telegram, Discord o Slack necesitan además su propio tiempo.
+La tabla muestra lo que envía el bot. El programa en Python escucha nuestro WebSocket, que transmite ahora Upbit; los demás exchanges vendrán después.
+
+En Upbit, nuestro detector suele ver un listado 13 ms antes del primer salto del precio (46 monedas en 2026). La alerta gratis sale 3 segundos después que la del plan Pro; Telegram, Discord o Slack necesitan además su propio tiempo.
 
 ## Tu propio programa: cinco pasos
 
@@ -56,17 +58,16 @@ En Upbit, nuestro detector suele ver un listado 13 ms antes del primer salto del
 
 ## Ajustes en `.env`
 
-- `EXCHANGES=upbit,binance`: solo estos exchanges; sin la línea, todos
-- `KINDS=listing,delisting`: también deslistados; sin la línea, solo nuevos listados
+- `KINDS=listing,delisting,caution`: también deslistados y advertencias de Upbit; sin la línea, solo nuevos listados
 - `TESTS=1`: también las señales de prueba del servicio, marcadas «TEST, not real»
 
 ## Conviene saber
 
 - La clave gratis tiene una conexión y funciona desde una sola dirección IP. Si tu dirección cambia, cámbiala en tu cuenta.
-- `IP_NOT_ALLOWED`: la clave es de otra dirección o hay una VPN activada. `CONN_LIMIT`: el programa está abierto dos veces.
+- `IP_NOT_ALLOWED`: la clave es de otra dirección o hay una VPN activada. `REPLACED`: el programa se ha iniciado otra vez y sigue el más reciente. `AUTH_FAILED`: la clave se creó antes del 2 de enero de 2027 o está revocada; crea una nueva.
 - Si se corta la conexión, se restablece sola y se envía lo que llegó en los últimos 15 minutos.
 - Algún listado puede escaparse o llegar sin el nombre de la moneda. Lo que decide es el anuncio del exchange.
 - Para comprar a mano, estas alertas llegan tarde, como todas: diez segundos después de un listado en Upbit, la mayor parte de la subida típica ya ha pasado. [¿Es tarde para comprar?](https://ticklisting.com/es/answers/is-it-too-late-to-buy-after-a-listing/)
 - El programa solo envía alertas. No pone órdenes y nunca pide una clave de exchange. Tus claves se quedan en `.env`; no subas nunca ese archivo.
 
-Las señales son información, no un consejo. El código y el texto se escribieron con IA y se probaron con el flujo en vivo. Preguntas: abre un issue o escribe a support@ticklisting.com. Licencia: MIT.
+Las señales son información, no un consejo. El código y el texto se escribieron con IA y se probaron. Preguntas: abre un issue o escribe a support@ticklisting.com. Licencia: MIT.
